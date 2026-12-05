@@ -14,9 +14,13 @@ return {
     opts = {
       filesystem = {
         filtered_items = {
-          visible = true,
+          -- hide filtered items; press H in the tree to show them
+          visible = false,
           hide_dotfiles = false,
-          hide_gitignored = false,
+          -- .venv, work_dirs, data symlinks, *.egg-info, caches
+          hide_gitignored = true,
+          -- hidden even after H
+          never_show = { ".git", "__pycache__" },
         },
       },
     },
